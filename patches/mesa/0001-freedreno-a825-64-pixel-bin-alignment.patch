@@ -1,0 +1,18 @@
+diff --git a/src/freedreno/common/freedreno_devices.py b/src/freedreno/common/freedreno_devices.py
+--- a/src/freedreno/common/freedreno_devices.py
++++ b/src/freedreno/common/freedreno_devices.py
+@@ -1534,9 +1534,12 @@
+         )],
+         num_ccu = 4,
+         num_slices = 2,
+-        tile_align_w = 96,
++        # 2 slices: bins are 64-pixel aligned (32 per slice), as on the a829 and in upstream Mesa's a825 entry
++        # (from the blob's command streams). 96 (the 3-slice a830's) gives 480-pixel bins at 3504 px wide, and
++        # with a depth/stencil attachment their edges come out as columns of misplaced blocks.
++        tile_align_w = 64,
+         tile_align_h = 32,
+-        tile_max_w = 16416,
++        tile_max_w = 16384,
+         tile_max_h = 16384,
+         num_vsc_pipes = 32,
+         cs_shared_mem_size = 32 * 1024,

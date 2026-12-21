@@ -177,6 +177,8 @@ pacman -S --noconfirm --needed llvm clang libclc spirv-llvm-translator glslang c
 rm -rf /tmp/mesa-src && git init -q /tmp/mesa-src
 git -C /tmp/mesa-src fetch -q --depth=1 https://github.com/lfdevs/mesa-for-android-container ef25369b9cef72589e164010bea7af3745e92c7b
 git -C /tmp/mesa-src checkout -q FETCH_HEAD
+# Device fixes on top of that commit (patches/mesa): Adreno 825 GMEM bins (stripes over the whole desktop).
+for p in $L/patches/mesa/*.patch; do git -C /tmp/mesa-src apply "$p"; done
 # The validated build's options, every one that differs from Mesa's defaults (termux-va: hardware video).
 (cd /tmp/mesa-src && meson setup build --prefix=/usr --buildtype=release -Dplatforms=x11,wayland \
   -Dgallium-drivers=freedreno,zink,virgl,llvmpipe -Dvulkan-drivers=freedreno -Dfreedreno-kmds=kgsl \
